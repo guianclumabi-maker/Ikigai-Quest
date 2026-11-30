@@ -7,7 +7,7 @@ const start = html.indexOf('const lessons=[');
 const end = html.indexOf('let state=JSON.parse', start);
 assert(start >= 0 && end > start, 'Could not find lesson data');
 const context = { window: {} };
-vm.runInNewContext(html.slice(start, end) + '\nthis.course={lessons,bank,lessonMaterials};', context);
+vm.runInNewContext(html.slice(start, end) + '\nthis.course={lessons,bank,lessonMaterials,particleLessons,EXTRA_MATERIALS};', context);
 const { lessons, bank, lessonMaterials } = context.course;
 assert.equal(lessons.length, 47, 'Lesson indexes must remain stable');
 for (let id = 0; id < lessons.length; id++) {
@@ -22,6 +22,25 @@ for (let id = 0; id < lessons.length; id++) {
   });
 }
 assert.equal(lessonMaterials[5].h1, 'Start with this and that');
+for(const ending of ['です。','じゃありません。','ですか。']){
+  assert(lessonMaterials[4].examples.filter(e=>e[0].endsWith(ending)).length>=3, `Polite sentence lesson lacks ${ending}`);
+}
+for(const form of ['行（い）きます。','行（い）く。','行（い）きません。','行（い）かない。']){
+  assert(lessonMaterials[15].examples.some(e=>e[0].endsWith(form)), `Register lesson lacks ${form}`);
+}
+const audioStart=html.indexOf('var SPEECH_OVERRIDES='),audioEnd=html.indexOf('function tileGloss(',audioStart);
+vm.runInNewContext(html.slice(audioStart,audioEnd)+'\nthis.audio={spokenText,speechId};',context);
+const manifest=JSON.parse(fs.readFileSync('audio/manifest.json','utf8')).files;
+let audioCount=0;
+for(let id=0;id<lessons.length;id++){
+  const material=context.course.EXTRA_MATERIALS[id]||(id<24?lessonMaterials[id]:id<40?context.course.particleLessons[id-24]:null);
+  for(const example of material?.examples||[]){
+    const audioId=context.audio.speechId(context.audio.spokenText(example[0]));
+    assert.equal(manifest[audioId],'mp3',`Lesson ${id} lacks MP3 audio for ${example[0]}`);
+    assert(fs.existsSync(`audio/${audioId}.mp3`),`Lesson ${id} has a broken audio file for ${example[0]}`);
+    audioCount++;
+  }
+}
 assert(html.includes('if(!lessonReady[current]||qIndex<total||total!==bank[current]?.length)return;'), 'Reading-only completion is blocked');
 assert(!html.includes('id="markReading"'), 'Old completion shortcut remains');
 assert(html.includes('state.mistakeHistory[key]'), 'Mistake history is missing');
@@ -63,4 +82,4 @@ assert.equal(mistakes.state.mistakeHistory['0:3'].lastChoice, 'wrong choice');
 mistakes.window.trackMissed(0, 3, true);
 assert.equal(mistakes.state.missed.length, 0);
 assert.equal(mistakes.state.mistakeHistory['0:3'].count, 1, 'Mistake history should survive review');
-console.log(`Checked ${lessons.length} lessons and ${lessons.length * 20} practice questions.`);
+console.log(`Checked ${lessons.length} lessons, ${lessons.length * 20} practice questions, and ${audioCount} examples with audio.`);

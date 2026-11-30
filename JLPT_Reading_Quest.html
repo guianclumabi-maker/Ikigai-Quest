@@ -279,6 +279,54 @@ function expandLessonPractice(){
     bank[id]=questions.slice(0,20);
   });
 }
+// Keep each promised form visible in the lesson, with a concrete translation and note.
+lessonMaterials[2].examples.push(
+ ['三月（さんがつ）三日（みっか）','March 3.','A calendar date puts the month before the day; 三日 is read みっか.']
+);
+lessonMaterials[4].examples=[
+ ['私（わたし）は学生（がくせい）です。','I am a student.','は marks the topic; です makes the statement polite.'],
+ ['田中（たなか）さんは先生（せんせい）です。','Mr. Tanaka is a teacher.','先生 is the information given about the topic.'],
+ ['これは日本語（にほんご）の本（ほん）です。','This is a Japanese book.','これ means this; の links Japanese and book.'],
+ ['母（はは）は会社員（かいしゃいん）です。','My mother is an office worker.','The sentence ends with polite です.'],
+ ['私（わたし）は医者（いしゃ）じゃありません。','I am not a doctor.','じゃありません is a polite everyday negative of です.'],
+ ['田中（たなか）さんは学生（がくせい）じゃありません。','Mr. Tanaka is not a student.','Put じゃありません after the noun to deny the statement.'],
+ ['これは私（わたし）の本（ほん）じゃありません。','This is not my book.','The noun phrase ends with じゃありません.'],
+ ['山田（やまだ）さんは日本人（にほんじん）ですか。','Is Ms. Yamada Japanese?','Add か to the polite statement to ask a question.'],
+ ['これはあなたの本（ほん）ですか。','Is this your book?','ですか asks whether the statement is true.'],
+ ['田中（たなか）さんは先生（せんせい）ですか。','Is Mr. Tanaka a teacher?','The word order stays the same; か marks the question.']
+];
+lessonMaterials[5].examples.push(
+ ['あれは私（わたし）の家（いえ）です。','That over there is my house.','あれ stands on its own; the house is away from both speakers.'],
+ ['あの家（いえ）は大（おお）きいです。','That house over there is big.','あの goes directly before the noun 家.']
+);
+lessonMaterials[11].pattern+='  |  Vるつもりです  |  N がほしいです';
+lessonMaterials[11].examples=lessonMaterials[11].examples.filter(example=>
+  !example[0].includes('九時（くじ）から五時（ごじ）まで働（はたら）きます')&&
+  !example[0].includes('日曜日（にちようび）から旅行（りょこう）します')
+);
+lessonMaterials[11].examples.push(
+ ['来年（らいねん）、日本（にほん）へ行（い）くつもりです。','I plan to go to Japan next year.','The plain verb 行く plus つもりです expresses a plan.'],
+ ['新（あたら）しいかばんがほしいです。','I want a new bag.','Use noun がほしいです to say that you want a thing.']
+);
+lessonMaterials[15].examples=[
+ ['明日（あした）、学校（がっこう）へ行（い）きます。','I will go to school tomorrow.','Use the polite 行きます with a teacher or someone you do not know well.'],
+ ['明日（あした）、学校（がっこう）へ行（い）く。','I will go to school tomorrow.','Use the plain 行く in casual conversation with a close friend.'],
+ ['今日（きょう）は行（い）きません。','I am not going today.','行きません is the polite negative.'],
+ ['今日（きょう）は行（い）かない。','I am not going today.','行かない is the matching plain negative.'],
+ ['昨日（きのう）、映画（えいが）を見（み）ました。','I watched a movie yesterday.','見ました is polite past.'],
+ ['昨日（きのう）、映画（えいが）を見（み）た。','I watched a movie yesterday.','見た is plain past; the meaning stays the same.'],
+ ['昨日（きのう）は働（はたら）きませんでした。','I did not work yesterday.','働きませんでした is polite past negative.'],
+ ['昨日（きのう）は働（はたら）かなかった。','I did not work yesterday.','働かなかった is plain past negative.'],
+ ['今（いま）、時間（じかん）がありますか。','Do you have time now?','ありますか is a polite question.'],
+ ['今（いま）、時間（じかん）がある？','Do you have time now?','ある？ is a casual question with rising intonation.']
+];
+lessonMaterials[15].pattern='polite 行（い）きます／行（い）きません／行（い）きました  |  plain 行（い）く／行（い）かない／行（い）った';
+lessons[17][2]='Say before, after, while, and describe an unintended result.';
+lessonMaterials[22].pattern+='  |  Vてもいい  |  Vてはいけない';
+lessonMaterials[22].examples.splice(7,2,
+ ['ここで写真（しゃしん）を撮（と）ってもいいです。','You may take photos here.','てもいいです gives permission.'],
+ ['ここで写真（しゃしん）を撮（と）ってはいけません。','You must not take photos here.','てはいけません states a prohibition.']
+);
 expandLessonPractice();
 lessonMaterials[5].h1='Start with this and that';
 lessonMaterials[5].explain=`<p>Pointing words come in two small groups. Learn those first. The location pattern comes after them.</p>
@@ -468,7 +516,7 @@ function renderExampleLi(e){
     ? '<div class="pitch-hint"><b>Tokyo-style pitch: あ↘め</b><span>Start high on あ, then drop on め. Two equal-length beats.</span></div>'
     : sentence === '飴（あめ）'
     ? '<div class="pitch-hint"><b>Tokyo-style pitch: あ↗め</b><span>Start low on あ, then rise on め. Two equal-length beats.</span></div>' : '';
-  var head = '<div class="ex-jp"><span class="ex-jp-text">' + furigana(sentence) + '</span>' + (pitchPair ? '' : sayButtonHtml(sentence)) + '</div>' + pitchHint +
+  var head = '<div class="ex-jp"><span class="ex-jp-text">' + furigana(sentence) + '</span>' + sayButtonHtml(sentence) + '</div>' + pitchHint +
     (translation ? '<div class="ex-en">' + furigana(translation) + '</div>' : '');
   if (!tokens.length && !note) {
     return '<li class="ex">' + head + '</li>';
@@ -771,6 +819,8 @@ var SPEECH_OVERRIDES={'一、二、三':'いち、に、さん','四、五、六
 function escAttr(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function spokenText(raw){
   var t=String(raw);
+  if(t==='雨（あめ）')return '雨';
+  if(t==='飴（あめ）')return '飴';
   if(SPEECH_OVERRIDES[t])return SPEECH_OVERRIDES[t];
   var plain=t.replace(/（[^）]*）/g,'').replace(/[。！？\s]/g,'');
   if(t.indexOf('→')>=0||plain.length<=3){
@@ -801,7 +851,11 @@ function sayButtonHtml(sentence,kanaRecording=false,customLabel=''){
  function loadManifest(){
   if(loading)return loading;
   if(typeof fetch!=='function'){manifest={};loading=Promise.resolve();return loading}
-  loading=fetch('audio/manifest.json').then(function(r){return r.ok?r.json():[]}).then(function(list){manifest={};(list||[]).forEach(function(id){manifest[id]=1})}).catch(function(){manifest={}});
+  loading=fetch('audio/manifest.json').then(function(r){return r.ok?r.json():{files:{}}}).then(function(list){
+   manifest={};
+   if(Array.isArray(list))list.forEach(function(id){manifest[id]='mp3'});
+   else if(list&&list.files)Object.keys(list.files).forEach(function(id){manifest[id]=list.files[id]});
+  }).catch(function(){manifest={}});
   return loading;
  }
  function stopAll(){
@@ -833,7 +887,7 @@ function sayButtonHtml(sentence,kanaRecording=false,customLabel=''){
   var kanaRecording=btn.hasAttribute('data-kana-recording');
   btn.classList.add('playing');
   if(kanaRecording||(manifest&&manifest[id])){
-   var a=new Audio('audio/'+id+(kanaRecording?'.wav':'.mp3'));audioEl=a;
+   var a=new Audio('audio/'+id+'.'+(kanaRecording?'wav':manifest[id]||'mp3'));audioEl=a;
    a.onended=function(){btn.classList.remove('playing')};
    a.onerror=function(){btn.classList.remove('playing');speakFallback(text,btn)};
    var p=a.play();if(p&&p.catch)p.catch(function(){btn.classList.remove('playing')});
