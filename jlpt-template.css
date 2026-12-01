@@ -90,18 +90,20 @@ body { background: var(--paper); color: var(--ink); }
   min-height: 190px;
   grid-template-columns: minmax(0, 1fr) 210px;
   align-items: center;
-  border-radius: 18px;
+  border-radius: 24px;
   padding: clamp(24px, 3vw, 38px);
-  background: #075b55;
+  background: #123f46;
   box-shadow: none;
 }
-.hero:after { content: none; }
+.hero:after { content: '学'; font: 900 210px 'Noto Serif JP', serif; right: 8%; top: -63px; color: #ffffff0c; pointer-events: none; }
 .hero h1 { font-size: clamp(1.9rem, 3.7vw, 2.75rem); letter-spacing: -.04em; }
 .hero p { max-width: 34rem; font-size: .9rem; color: #e2f0eb; }
 .hero .eyebrow { color: #c7eee6; font-size: .69rem; letter-spacing: .15em; }
 .hero-japanese { justify-self: center; color: #effaf4; }
 .hero-japanese strong { display: block; font: 500 3.2rem/1.2 'Noto Sans JP', sans-serif; letter-spacing: .16em; }
 .hero-japanese span { display: block; margin-top: .6rem; font-size: .8rem; line-height: 1.5; }
+.hero-cta { justify-self: end; z-index: 1; display: inline-flex; align-items: center; gap: .7rem; padding: 15px 21px; border-radius: 12px; background: #eb6950; color: #fff; text-decoration: none; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 0 #c74f3b; }
+.hero-cta:hover,.hero-cta:focus-visible { background: #d95e46; }
 .progress-wrap { margin: 24px 0 29px; color: var(--ink); }
 .progress { background: #e6e9e2; }
 .progress i { background: var(--green); }
@@ -202,7 +204,7 @@ body { background: var(--paper); color: var(--ink); }
   .top { margin-bottom: 16px; }
   .top-hint { display: none; }
   .hero { min-height: 0; grid-template-columns: minmax(0, 1fr); }
-  .hero-japanese { display: none; }
+  .hero-cta { justify-self: start; }
   .course-home-grid { grid-template-columns: minmax(0, 1fr); }
   .course-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .course-rail .exam-card { grid-column: 1 / -1; }

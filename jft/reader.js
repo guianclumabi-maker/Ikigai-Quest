@@ -152,7 +152,7 @@
           <h1 id="reader-heading" tabindex="-1">${title}</h1>
           <p>Start with kana, then practice the Japanese you need for errands, travel, and work.</p>
         </div>
-        <div class="cover-japanese" lang="ja"><strong>あいう</strong><span>A small start.<br>A world of possibility.</span></div>
+        <a class="cover-cta" href="#chapter-heading">Explore chapters <span aria-hidden="true">→</span></a>
       </section>
       <div class="study-progress">
         <span>Journey progress <small>${done} of ${lessons.length} chapters read</small></span>

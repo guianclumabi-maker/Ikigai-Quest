@@ -99,16 +99,22 @@ body { background: var(--paper); }
   grid-template-columns: minmax(0, 1fr) 210px;
   padding: clamp(24px, 3vw, 38px);
   border: 0;
-  border-radius: 18px;
-  background: #075b55;
+  border-radius: 24px;
+  background: #123f46;
   color: white;
+  position: relative;
+  overflow: hidden;
 }
+.cover:after { content: '学'; position: absolute; right: 8%; top: -63px; font: 900 210px 'Noto Serif JP', serif; color: #ffffff0c; pointer-events: none; }
+.cover > * { position: relative; z-index: 1; }
 .cover .label { color: #c7eee6; font-size: .69rem; letter-spacing: .15em; }
 .cover h1 { font-size: clamp(1.9rem, 3.7vw, 2.75rem); letter-spacing: -.04em; }
 .cover p { max-width: 34rem; color: #e2f0eb; }
 .cover-japanese { justify-self: center; text-align: left; color: #effaf4; }
 .cover-japanese strong { display: block; font: 500 3.2rem/1.2 'Noto Sans JP', sans-serif; letter-spacing: .16em; }
 .cover-japanese span { display: block; margin-top: .6rem; font-size: .8rem; line-height: 1.5; }
+.cover-cta { justify-self: end; display: inline-flex; align-items: center; gap: .7rem; padding: 15px 21px; border-radius: 12px; background: #eb6950; color: #fff; text-decoration: none; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 0 #c74f3b; }
+.cover-cta:hover,.cover-cta:focus-visible { background: #d95e46; }
 .study-progress { margin: 24px 0 29px; gap: 1.2rem; }
 .study-progress span:first-child { display: grid; min-width: 145px; color: var(--ink); font-size: .8rem; }
 .study-progress small { color: var(--muted); font-size: .72rem; font-weight: 400; }
@@ -195,7 +201,7 @@ body { background: var(--paper); }
   .path-switch { margin-block: 13px 16px; }
   .path-hint { display: none; }
   .cover { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .cover-japanese { display: none; }
+  .cover-cta { justify-self: start; }
   .study-progress > small:last-child { display: none; }
   .home-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-rail .exambox { grid-column: 1 / -1; }
